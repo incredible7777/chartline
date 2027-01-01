@@ -114,21 +114,45 @@ def numbering(paths):
     z = 10
     if (right - x0) * (bottom - y0) > 2e6:
         return
-    img = np.zeros((int((bottom - y0) * z) + 12, int((right - x0) * z) + 12), np.uint8)
+    height, width = int((bottom - y0) * z) + 12, int((right - x0) * z) + 12
+    # Keep only the strokes near each tile. The overlap covers the largest
+    # accepted label (150 x 56) plus the stroke and dilation margins.
+    tile, pad_x, pad_y = 1024, 162, 64
+    tiles = {}
     for d in labels:
         x, y, X, Y = d["rect"]
         if max(X - x, Y - y) > 6:
             continue
         for line in paths_of(d["items"]):
-            cv.polylines(
-                img, [np.rint((np.array(line) - [x0, y0]) * z + 5).astype(np.int32)], False, 255, 2
-            )
-    grouped = cv.dilate(img, np.ones((5, 15), np.uint8))
-    for c in cv.findContours(grouped, cv.RETR_EXTERNAL, cv.CHAIN_APPROX_SIMPLE)[0]:
-        x, y, w, h = cv.boundingRect(c)
-        if h < 25 or h > 56 or w > 150:
-            continue
-        cut = img[y + 2 : y + h - 2, x + 6 : x + w - 6]
+            pts = np.rint((np.array(line) - [x0, y0]) * z + 5).astype(np.int32)
+            x, y, w, h = cv.boundingRect(pts)
+            last_row = min(height - 1, y + h + pad_y) // tile
+            last_col = min(width - 1, x + w + pad_x) // tile
+            for row in range(max(0, y - pad_y) // tile, last_row + 1):
+                for col in range(max(0, x - pad_x) // tile, last_col + 1):
+                    tiles.setdefault((row * tile, col * tile), []).append(pts)
+
+    kernel = np.ones((5, 15), np.uint8)
+    regions = []
+    for (top, left), strokes in tiles.items():
+        a, b = max(0, left - pad_x), max(0, top - pad_y)
+        rows = min(height, top + tile + pad_y) - b
+        cols = min(width, left + tile + pad_x) - a
+        img = np.zeros((rows, cols), np.uint8)
+        offset = np.array([a, b], dtype=np.int32)
+        cv.polylines(img, [s - offset for s in strokes], False, 255, 2)
+        grouped = cv.dilate(img, kernel)
+        for c in cv.findContours(grouped, cv.RETR_EXTERNAL, cv.CHAIN_APPROX_SIMPLE)[0]:
+            x, y, w, h = cv.boundingRect(c)
+            if not (25 <= h <= 56 and 12 < w <= 150):
+                continue
+            # Only the tile owning the top-left corner emits the result.
+            if not (left <= x + a < left + tile and top <= y + b < top + tile):
+                continue
+            cut = img[y + 2 : y + h - 2, x + 6 : x + w - 6].copy()
+            regions.append((x + a, y + b, w, h, cut))
+    # Match the reverse scan order of the original full-page contour pass.
+    for x, y, w, h, cut in sorted(regions, key=lambda r: (r[1], r[0]), reverse=True):
         label = decode(cut)
         if re.fullmatch(r"[A-Z][A-Z0-9]{0,3}", label):
             yield label, (x0 + (x + w / 2 - 5) / z, y0 + (y + h / 2 - 5) / z), cut
