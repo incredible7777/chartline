@@ -1,0 +1,518 @@
+* {
+  box-sizing: border-box;
+}
+#notice {
+  pointer-events: none;
+}
+:root {
+  color-scheme: dark;
+  --base: #0e1924;
+  --panel: #13212d;
+  --line: #2b3a47;
+  --soft: #a9bac8;
+  --lime: #baff67;
+  --mono: Consolas, monospace;
+}
+body {
+  margin: 0;
+  background: var(--base);
+  font:
+    14px "Segoe UI",
+    sans-serif;
+  color: #eff6fb;
+}
+button,
+select,
+input {
+  font: inherit;
+  color: inherit;
+  border: 1px solid #374956;
+  background: #192b39;
+  border-radius: 8px;
+  padding: 10px 14px;
+}
+button,
+select {
+  cursor: pointer;
+}
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+button:hover,
+select:hover {
+  background: #273d4d;
+}
+button:disabled {
+  opacity: 0.5;
+}
+button:focus-visible,
+input:focus-visible,
+canvas:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: -2px;
+}
+button svg {
+  width: 17px;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.primary,
+.primary:hover {
+  background: var(--lime);
+  color: #152414;
+  border-color: transparent;
+}
+.primary:hover {
+  filter: brightness(0.9);
+}
+header,
+.row,
+.brand,
+footer {
+  display: flex;
+  align-items: center;
+}
+header {
+  height: 74px;
+  padding: 0 25px;
+  gap: 12px;
+  border-bottom: 1px solid var(--line);
+  background: #111d28;
+}
+.brand {
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  gap: 11px;
+}
+.tag {
+  border-left: 1px solid #3a4b58;
+  color: var(--soft);
+  padding: 3px 0 3px 18px;
+  margin-left: 8px;
+}
+.grow {
+  flex: 1;
+}
+main {
+  height: calc(100dvh - 74px);
+  display: grid;
+  grid-template-columns: 300px 1fr;
+}
+aside {
+  background: #121f2b;
+  overflow: auto;
+  scrollbar-width: thin;
+  border-right: 1px solid var(--line);
+}
+.summary,
+.panel {
+  padding: 20px 21px;
+  border-bottom: 1px solid var(--line);
+}
+.row {
+  justify-content: space-between;
+}
+h1,
+h2,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: 36px;
+  letter-spacing: -1px;
+  line-height: 1.4;
+}
+h2 {
+  font-size: 15px;
+  font-weight: 650;
+}
+#source,
+.small {
+  font: 11px var(--mono);
+  letter-spacing: 1.25px;
+  text-transform: uppercase;
+  color: var(--soft);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+select {
+  padding: 6px;
+  font-size: 12px;
+}
+#stats {
+  font-size: 13px;
+  color: var(--soft);
+  margin: 2px 0 16px;
+}
+#review {
+  background: #282c2c;
+  width: 100%;
+  padding: 9px 10px;
+  font-size: 13px;
+  color: #ffd38d;
+  border-color: #4d4839;
+}
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 100%;
+  background: #ffbf68;
+}
+.text {
+  color: var(--lime);
+  padding: 0;
+  background: none;
+  border: none;
+  font-size: 12px;
+}
+#layers {
+  margin-top: 12px;
+}
+.layer {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 9px 0;
+  cursor: pointer;
+}
+.layer b {
+  font: 12px var(--mono);
+  color: var(--soft);
+}
+.layer input {
+  accent-color: var(--lime);
+  width: 15px;
+  height: 15px;
+  margin: 0;
+}
+.swatch {
+  width: 10px;
+  height: 10px;
+  background: var(--sw);
+  border-radius: 3px;
+}
+.layer:nth-child(2) .swatch {
+  height: 3px;
+}
+.layer:nth-child(5) .swatch,
+.layer:nth-child(6) .swatch {
+  border-radius: 50%;
+}
+#search {
+  width: 100%;
+  margin: 13px 0 7px;
+  padding: 10px;
+  background: #0c1822;
+}
+#results button {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  padding: 7px 2px;
+  font-size: 13px;
+  text-align: left;
+}
+#results button:hover {
+  color: var(--lime);
+}
+#results button span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#results small {
+  font-weight: 400;
+  color: var(--soft);
+}
+#map {
+  position: relative;
+  overflow: hidden;
+  background: #09151f;
+  min-width: 0;
+}
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+#mode,
+#orientation,
+#controls,
+footer,
+#detail,
+#hover,
+#json,
+#empty {
+  position: absolute;
+}
+#mode {
+  top: 20px;
+  left: 20px;
+  display: flex;
+  padding: 4px;
+  background: #101e2b;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  z-index: 3;
+}
+#mode button {
+  border: 0;
+  padding: 7px 18px;
+  background: none;
+  font-size: 13px;
+  color: var(--soft);
+}
+#mode .chosen {
+  color: white;
+  background: #2c4052;
+}
+#orientation {
+  top: 24px;
+  right: 31px;
+  font: 13px var(--mono);
+  text-align: center;
+}
+#orientation svg {
+  display: block;
+  width: 22px;
+  margin-top: 5px;
+}
+#controls {
+  bottom: 58px;
+  right: 22px;
+  display: grid;
+  gap: 4px;
+}
+#controls button {
+  font-size: 22px;
+  padding: 0;
+  width: 38px;
+  height: 38px;
+}
+footer {
+  bottom: 0;
+  left: 0;
+  right: 0;
+  gap: 20px;
+  min-height: 35px;
+  padding: 8px 16px;
+  background: #0f1e2ae8;
+  border-top: 1px solid var(--line);
+  color: var(--soft);
+  font: 12px var(--mono);
+  pointer-events: none;
+}
+#scale {
+  border-bottom: 2px solid #bcd2d8;
+  text-align: center;
+  white-space: nowrap;
+}
+#hover,
+#detail,
+#notice,
+dialog {
+  background: #172938;
+  border: 1px solid #405666;
+  box-shadow: 0 8px 42px #0006;
+  border-radius: 12px;
+}
+#hover {
+  pointer-events: none;
+  padding: 6px 11px;
+  font-size: 12px;
+}
+#detail {
+  left: 20px;
+  bottom: 55px;
+  width: min(330px, calc(100% - 90px));
+  max-height: 60%;
+  overflow: auto;
+  padding: 18px;
+}
+#detail h2 {
+  font-size: 19px;
+  margin: 6px 0 12px;
+}
+#detail button,
+dialog button {
+  float: right;
+  background: transparent;
+  border: 0;
+  padding: 0 5px;
+  font-size: 23px;
+}
+#detail p,
+dialog p {
+  line-height: 1.7;
+  color: #c0d2df;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+#detail p {
+  font: 13px/1.7 var(--mono);
+}
+#json {
+  inset: 0;
+  margin: 0;
+  padding: 85px 21px 22px;
+  background: #09151f;
+  overflow: auto;
+  color: #b6e6df;
+  font: 13px/1.6 var(--mono);
+}
+#empty {
+  top: 45%;
+  width: 100%;
+  text-align: center;
+}
+#notice {
+  position: fixed;
+  top: 85px;
+  right: 15px;
+  padding: 16px;
+  max-width: 390px;
+  z-index: 10;
+}
+#loading {
+  position: fixed;
+  inset: 0;
+  background: #08131de8;
+  text-align: center;
+  z-index: 12;
+}
+#loading div {
+  margin: 32vh auto;
+}
+#loading p {
+  margin-top: 10px;
+  color: var(--soft);
+}
+.spin {
+  display: inline-block;
+  width: 35px;
+  height: 35px;
+  border: 3px solid var(--line);
+  border-top-color: var(--lime);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin-bottom: 15px;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+dialog {
+  width: min(510px, 92%);
+  padding: 25px;
+}
+dialog::backdrop {
+  background: #050c14aa;
+}
+dialog h2 {
+  font-size: 21px;
+  margin-bottom: 17px;
+}
+dialog p {
+  margin: 9px 0;
+}
+dialog h3 {
+  color: var(--lime);
+  font-size: 15px;
+}
+dialog li {
+  margin: 9px 0;
+  line-height: 1.5;
+  color: #dae4eb;
+}
+@media (max-width: 850px) {
+  .tag,
+  #coord {
+    display: none;
+  }
+  main {
+    grid-template-columns: 242px 1fr;
+  }
+  .panel,
+  .summary {
+    padding: 15px;
+  }
+  footer {
+    font-size: 10px;
+  }
+  header {
+    padding: 0 14px;
+  }
+}
+@media (max-width: 650px) {
+  header {
+    height: 62px;
+    gap: 6px;
+    padding: 0 9px;
+  }
+  .brand {
+    font-size: 17px;
+    gap: 6px;
+  }
+  .brand svg {
+    width: 25px;
+  }
+  header button {
+    font-size: 11px;
+    padding: 8px;
+  }
+  header button svg {
+    display: none;
+  }
+  main {
+    height: auto;
+    display: flex;
+    flex-direction: column;
+  }
+  aside {
+    order: 2;
+    overflow: visible;
+  }
+  #map {
+    height: 55dvh;
+  }
+  .summary {
+    padding-top: 14px;
+  }
+  .layer {
+    padding: 10px 0;
+  }
+  #mode {
+    top: 10px;
+    left: 10px;
+  }
+  #detail {
+    bottom: 44px;
+    left: 8px;
+    padding: 12px;
+  }
+  #controls {
+    right: 10px;
+    bottom: 44px;
+  }
+  footer {
+    gap: 5px;
+  }
+  #orientation {
+    right: 18px;
+    top: 14px;
+  }
+}

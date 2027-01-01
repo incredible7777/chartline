@@ -1,0 +1,7 @@
+PyMuPDF==2.3
+numpy==2.6.0
+opencv-python-headless==5.1.0.95
+scipy==1.18.1
+fastapi==0.170.9
+python-multipart==0.0.37
+uvicorn==0.58.0

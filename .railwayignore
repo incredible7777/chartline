@@ -1,0 +1,14 @@
+.git/
+.venv/
+.packages/
+.work/
+.build/
+Kumud-IFOA/
+Submission/
+tests/
+*.zip
+*.pdf
+*.log
+*.ps1
+.env*
+__pycache__/
