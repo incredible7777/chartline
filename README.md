@@ -6,6 +6,14 @@ Chartline converts vector aerodrome charts into downloadable airport JSON and a 
 
 The app opens with two example results. In a hosted installation, the selected PDF goes to the server for extraction. The application does not keep a copy. Run locally to keep a PDF on your own machine.
 
+## Explore the results
+
+Open [Chartline-Offline.html](Submission/Chartline-Offline.html) in a browser after downloading the file or extracting the archive. Choose Delhi or Baku, search for a feature such as `HS1`, and click its name to see the position. The offline viewer contains both saved results and the walkthrough. To process a new chart, run the Python app below.
+
+- [Captioned walkthrough](Submission/Chartline-Demo.mp4) · [Transcript with timestamps](Submission/Chartline-Demo.srt)
+- [PowerPoint overview](Submission/Chartline.pptx) · [Desktop and mobile screenshots](Submission/screenshots/)
+- [Baku JSON](examples/UBBB.json) · [Delhi JSON](examples/VIDP.json)
+
 ## Run locally
 
 Tested with 64-bit Python 3.12 on Windows. In PowerShell, from the project directory, run

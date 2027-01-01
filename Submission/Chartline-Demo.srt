@@ -1,0 +1,44 @@
+1
+00:00:00,000 --> 00:00:04,221
+Chartline converts airport chart PDFs into a map and downloadable JSON.
+
+2
+00:00:04,221 --> 00:00:08,823
+Upload the Baku aerodrome chart. Chartline reads its runway markings and coordinates.
+
+3
+00:00:08,823 --> 00:00:14,926
+Baku has two runways. Select one to inspect both ends and the displaced threshold.
+
+4
+00:00:14,926 --> 00:00:22,205
+Search for Terminal 1 to see its latitude, longitude and position on the PDF.
+
+5
+00:00:22,205 --> 00:00:29,265
+Upload the Delhi PDF. Its coordinate table uses drawn letters and numbers.
+
+6
+00:00:29,265 --> 00:00:32,545
+Toggle the lights and stands to isolate runway and taxiway geometry.
+
+7
+00:00:32,545 --> 00:00:39,023
+Delhi has 16 marked hotspots. Search for HS15 to inspect the centre of its circle.
+
+8
+00:00:39,023 --> 00:00:44,932
+The largest Delhi threshold error is 6.17 m. The review lists gaps in coverage.
+
+9
+00:00:44,932 --> 00:00:49,046
+The JSON includes runway dimensions, headings and coordinates for each end.
+
+10
+00:00:49,046 --> 00:00:54,572
+Download the JSON. The saved file matches the result from the command line.
+
+11
+00:00:54,572 --> 00:00:56,680
+Chartline by Atulya Pandey. For software evaluation only.
+
